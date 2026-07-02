@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nikhil Joshi — Software Developer (in progress)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0d1117;
+    --surface: #151b26;
+    --surface-2: #1c2433;
+    --border: #2a3344;
+    --text: #e6e9ef;
+    --text-dim: #8b96a8;
+    --accent: #7ee787;
+    --accent-dim: #3fb950;
+    --amber: #e3b341;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'IBM Plex Sans', sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--accent-dim); color:#0d1117;}
+
+  a{color:var(--accent); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+
+  .wrap{max-width:760px; margin:0 auto; padding:0 24px;}
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(13,17,23,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; height:56px;}
+  .logo{font-family:var(--mono); font-weight:600; color:var(--text); font-size:15px;}
+  .logo span{color:var(--accent);}
+  .navlinks{display:flex; gap:22px; font-family:var(--mono); font-size:13px;}
+  .navlinks a{color:var(--text-dim);}
+  .navlinks a:hover{color:var(--accent); text-decoration:none;}
+  .status{
+    display:flex; align-items:center; gap:6px;
+    font-family:var(--mono); font-size:12px; color:var(--accent-dim);
+  }
+  .dot{width:6px; height:6px; border-radius:50%; background:var(--accent); box-shadow:0 0 8px var(--accent); animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+
+  /* HERO */
+  .hero{padding:80px 0 60px;}
+  .prompt-line{font-family:var(--mono); color:var(--text-dim); font-size:13px; margin-bottom:18px;}
+  .prompt-line .path{color:var(--accent);}
+  .terminal{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:8px;
+    overflow:hidden;
+    box-shadow:0 20px 60px rgba(0,0,0,0.4);
+  }
+  .term-bar{
+    display:flex; align-items:center; gap:8px;
+    padding:10px 14px; background:var(--surface-2);
+    border-bottom:1px solid var(--border);
+  }
+  .term-bar span{width:10px; height:10px; border-radius:50%;}
+  .term-bar span:nth-child(1){background:#ff5f56;}
+  .term-bar span:nth-child(2){background:#ffbd2e;}
+  .term-bar span:nth-child(3){background:#27c93f;}
+  .term-title{margin-left:8px; font-family:var(--mono); font-size:12px; color:var(--text-dim);}
+  .term-body{padding:24px; font-family:var(--mono); font-size:14px;}
+  .term-body .line{margin-bottom:6px; opacity:0; animation:reveal 0.4s forwards;}
+  .term-body .comment{color:var(--text-dim);}
+  .term-body .key{color:#79c0ff;}
+  .term-body .str{color:var(--amber);}
+  .term-body .val{color:var(--accent);}
+  #cursor{display:inline-block; width:8px; height:16px; background:var(--accent); vertical-align:middle; animation:blink 1s step-end infinite;}
+  @keyframes blink{50%{opacity:0;}}
+  @keyframes reveal{to{opacity:1;}}
+
+  .hero-title{font-family:var(--sans); font-weight:700; font-size:clamp(32px,6vw,48px); margin:32px 0 10px; letter-spacing:-0.02em;}
+  .hero-title .accent{color:var(--accent);}
+  .hero-sub{color:var(--text-dim); font-size:17px; max-width:520px; margin-bottom:28px;}
+  .cta-row{display:flex; gap:12px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--mono); font-size:13px; padding:11px 20px;
+    border-radius:6px; border:1px solid var(--border);
+    display:inline-flex; align-items:center; gap:8px;
+    transition:all .2s;
+  }
+  .btn-primary{background:var(--accent); color:#0d1117; border-color:var(--accent); font-weight:600;}
+  .btn-primary:hover{background:var(--accent-dim); text-decoration:none; transform:translateY(-1px);}
+  .btn-ghost{color:var(--text); background:transparent;}
+  .btn-ghost:hover{border-color:var(--accent); color:var(--accent); text-decoration:none;}
+
+  /* SECTION HEADER */
+  section{padding:56px 0; border-top:1px solid var(--border);}
+  .sec-head{display:flex; align-items:baseline; gap:10px; margin-bottom:28px;}
+  .sec-num{font-family:var(--mono); color:var(--accent); font-size:13px;}
+  .sec-title{font-size:24px; font-weight:700; letter-spacing:-0.01em;}
+  .sec-comment{font-family:var(--mono); font-size:12px; color:var(--text-dim); margin-bottom:20px;}
+
+  /* ABOUT */
+  .about-text{color:var(--text-dim); font-size:15.5px; max-width:600px;}
+  .about-text p{margin-bottom:14px;}
+  .about-text strong{color:var(--text); font-weight:600;}
+  .status-note{
+    margin-top:20px; padding:14px 16px;
+    background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--amber);
+    border-radius:6px; font-family:var(--mono); font-size:13px; color:var(--amber);
+  }
+
+  /* SKILLS */
+  .skill-groups{display:grid; gap:20px;}
+  .skill-group-label{font-family:var(--mono); font-size:12px; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:10px;}
+  .chips{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{
+    font-family:var(--mono); font-size:13px; color:var(--text);
+    background:var(--surface); border:1px solid var(--border);
+    padding:6px 12px; border-radius:5px;
+  }
+
+  /* PROJECTS */
+  .project-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:8px;
+    padding:22px; margin-bottom:18px; transition:border-color .2s;
+  }
+  .project-card:hover{border-color:var(--accent-dim);}
+  .project-head{display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:10px; flex-wrap:wrap;}
+  .project-name{font-size:17px; font-weight:600; color:var(--text);}
+  .project-tag{font-family:var(--mono); font-size:11px; color:var(--accent-dim); border:1px solid var(--accent-dim); padding:2px 8px; border-radius:20px;}
+  .project-desc{color:var(--text-dim); font-size:14.5px; margin-bottom:14px;}
+  .project-stack{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;}
+  .stack-pill{font-family:var(--mono); font-size:11.5px; color:var(--text-dim); background:var(--surface-2); padding:4px 9px; border-radius:4px;}
+  .project-link{font-family:var(--mono); font-size:13px;}
+
+  /* EDUCATION */
+  .edu-item{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    padding:16px 0; border-bottom:1px solid var(--border); gap:16px; flex-wrap:wrap;
+  }
+  .edu-item:last-child{border-bottom:none;}
+  .edu-name{font-weight:600; font-size:15.5px;}
+  .edu-place{color:var(--text-dim); font-size:14px; margin-top:2px;}
+  .edu-meta{font-family:var(--mono); font-size:13px; color:var(--accent); text-align:right; white-space:nowrap;}
+
+  /* CERTS */
+  .cert-list{display:grid; gap:10px;}
+  .cert-item{
+    display:flex; align-items:center; gap:12px;
+    background:var(--surface); border:1px solid var(--border); border-radius:6px;
+    padding:13px 16px; font-size:14px;
+  }
+  .cert-item::before{content:"✓"; color:var(--accent); font-weight:700; font-family:var(--mono);}
+
+  /* CONTACT */
+  .contact-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:8px;
+    padding:32px; text-align:center;
+  }
+  .contact-card h3{font-size:22px; margin-bottom:8px;}
+  .contact-card p{color:var(--text-dim); margin-bottom:22px; font-size:14.5px;}
+  .contact-links{display:flex; gap:12px; justify-content:center; flex-wrap:wrap;}
+
+  footer{padding:30px 0; text-align:center; font-family:var(--mono); font-size:12px; color:var(--text-dim); border-top:1px solid var(--border);}
+
+  .reveal{opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.show{opacity:1; transform:none;}
+
+  @media (max-width:600px){
+    .hero{padding:56px 0 40px;}
+    .edu-item{flex-direction:column;}
+    .edu-meta{text-align:left;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">nikhil<span>.dev</span></div>
+    <div class="navlinks" id="navlinks">
+      <a href="#about">about</a>
+      <a href="#skills">skills</a>
+      <a href="#projects">projects</a>
+      <a href="#education">education</a>
+      <a href="#contact">contact</a>
+    </div>
+    <div class="status"><span class="dot"></span>learning</div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="prompt-line"><span class="path">nikhil@dehradun</span> ~ % whoami</div>
+    <div class="terminal">
+      <div class="term-bar">
+        <span></span><span></span><span></span>
+        <span class="term-title">profile.json</span>
+      </div>
+      <div class="term-body" id="termBody"></div>
+    </div>
+
+    <h1 class="hero-title">Nikhil Joshi<br><span class="accent">MCA Student, Dehradun.</span></h1>
+    <p class="hero-sub">Building a strong base in DSA, Python and backend development — currently preparing for placements with TCS, Infosys and Wipro. Learning in public, one project at a time.</p>
+    <div class="cta-row">
+      <a href="#projects" class="btn btn-primary">View Projects →</a>
+      <a href="https://github.com/Nikhiljoshi-12" target="_blank" class="btn btn-ghost">GitHub</a>
+      <a href="https://linkedin.com/in/nikhil-joshi-a45614388" target="_blank" class="btn btn-ghost">LinkedIn</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap reveal">
+    <div class="sec-head"><span class="sec-num">01</span><span class="sec-title">About</span></div>
+    <div class="sec-comment">// no fluff, just where I actually am right now</div>
+    <div class="about-text">
+      <p>I'm an <strong>MCA student (2025–2027)</strong> at Graphic Era Hill University, Dehradun, working toward a career as a software developer. My immediate focus is placement prep — daily DSA practice, aptitude, and reasoning — with <strong>TCS NQT</strong> as my nearest milestone.</p>
+      <p>Outside of exams, I build small full-stack apps to actually understand what I'm learning rather than just reading theory — that's where the two projects below came from. I'm also learning <strong>Flask, FastAPI, and SQL in depth</strong> as the next step toward backend development.</p>
+    </div>
+    <div class="status-note">// currently reading: DSA (Strings) → Reasoning → Aptitude — daily, till NQT</div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap reveal">
+    <div class="sec-head"><span class="sec-num">02</span><span class="sec-title">Skills</span></div>
+    <div class="sec-comment">// only what I can defend in an interview</div>
+    <div class="skill-groups">
+      <div>
+        <div class="skill-group-label">Languages</div>
+        <div class="chips">
+          <span class="chip">C</span><span class="chip">C++</span><span class="chip">Python</span><span class="chip">SQL</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-label">Frameworks &amp; Libraries</div>
+        <div class="chips">
+          <span class="chip">Flask</span><span class="chip">FastAPI</span><span class="chip">Streamlit</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-label">Core CS</div>
+        <div class="chips">
+          <span class="chip">Data Structures &amp; Algorithms</span><span class="chip">OOP</span><span class="chip">DBMS</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-label">Tools</div>
+        <div class="chips">
+          <span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">VS Code</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap reveal">
+    <div class="sec-head"><span class="sec-num">03</span><span class="sec-title">Projects</span></div>
+    <div class="sec-comment">// small, self-built, and I can explain every line</div>
+
+    <div class="project-card">
+      <div class="project-head">
+        <span class="project-name">Student Management System</span>
+        <span class="project-tag">solo build</span>
+      </div>
+      <div class="project-desc">A CRUD-based student records app built to practice Object-Oriented Programming — classes for students, courses, and records, with a dark-themed "SchoolOS" interface for adding, editing, and viewing data.</div>
+      <div class="project-stack">
+        <span class="stack-pill">Python</span><span class="stack-pill">OOP</span><span class="stack-pill">Streamlit</span>
+      </div>
+      <a href="https://github.com/Nikhiljoshi-12" target="_blank" class="project-link">View on GitHub →</a>
+    </div>
+
+    <div class="project-card">
+      <div class="project-head">
+        <span class="project-name">File Handling CRUD App</span>
+        <span class="project-tag">solo build</span>
+      </div>
+      <div class="project-desc">A Streamlit app for creating, reading, updating, and deleting file-based records — built to get comfortable with Python's file I/O and persistent data handling before moving to databases.</div>
+      <div class="project-stack">
+        <span class="stack-pill">Python</span><span class="stack-pill">Streamlit</span>
+      </div>
+      <a href="https://github.com/Nikhiljoshi-12" target="_blank" class="project-link">View on GitHub →</a>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap reveal">
+    <div class="sec-head"><span class="sec-num">04</span><span class="sec-title">Education</span></div>
+    <div class="sec-comment">// academic record</div>
+
+    <div class="edu-item">
+      <div>
+        <div class="edu-name">Master of Computer Applications (MCA)</div>
+        <div class="edu-place">Graphic Era Hill University, Dehradun</div>
+      </div>
+      <div class="edu-meta">2025–2027<br>CGPA 7.86 (Sem 1)</div>
+    </div>
+
+    <div class="edu-item">
+      <div>
+        <div class="edu-name">B.Sc (PMG — Physics, Mathematics, General)</div>
+      </div>
+      <div class="edu-meta">CGPA 6.17</div>
+    </div>
+
+    <div class="edu-item">
+      <div>
+        <div class="edu-name">12th Standard</div>
+      </div>
+      <div class="edu-meta">78.6%</div>
+    </div>
+
+    <div class="edu-item">
+      <div>
+        <div class="edu-name">10th Standard</div>
+      </div>
+      <div class="edu-meta">84.4%</div>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="wrap reveal">
+    <div class="sec-head"><span class="sec-num">05</span><span class="sec-title">Certifications</span></div>
+    <div class="cert-list">
+      <div class="cert-item">Python Using AI — Workshop by AI For Techies (2026)</div>
+      <div class="cert-item">Research Methodology and Entrepreneurship — Course Era</div>
+      <div class="cert-item">Python — Spoken Tutorial (IIT Bombay initiative)</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap reveal">
+    <div class="sec-head"><span class="sec-num">06</span><span class="sec-title">Contact</span></div>
+    <div class="contact-card">
+      <h3>Let's connect</h3>
+      <p>Open to internship and entry-level opportunities. Reach out — I reply fast.</p>
+      <div class="contact-links">
+        <a href="mailto:nikhiljoshi9371@gmail.com" class="btn btn-primary">✉ Email Me</a>
+        <a href="https://github.com/Nikhiljoshi-12" target="_blank" class="btn btn-ghost">GitHub</a>
+        <a href="https://linkedin.com/in/nikhil-joshi-a45614388" target="_blank" class="btn btn-ghost">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  built by Nikhil Joshi — updated July 2026
+</footer>
+
+<script>
+  // Terminal typing effect
+  const termData = [
+    ['comment', '// profile.json'],
+    ['line', '<span class="key">"name"</span>: <span class="str">"Nikhil Joshi"</span>,'],
+    ['line', '<span class="key">"role"</span>: <span class="str">"MCA Student · Aspiring Software Developer"</span>,'],
+    ['line', '<span class="key">"focus"</span>: <span class="str">"DSA, Python, Backend Dev"</span>,'],
+    ['line', '<span class="key">"status"</span>: <span class="val">"preparing for TCS NQT"</span>'],
+  ];
+  const termBody = document.getElementById('termBody');
+  termData.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.className = 'line' + (item[0]==='comment' ? ' comment' : '');
+    div.innerHTML = item[1];
+    div.style.animationDelay = (i * 0.18) + 's';
+    termBody.appendChild(div);
+  });
+  const cursorLine = document.createElement('div');
+  cursorLine.className = 'line';
+  cursorLine.style.animationDelay = (termData.length * 0.18) + 's';
+  cursorLine.innerHTML = '<span id="cursor"></span>';
+  termBody.appendChild(cursorLine);
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
